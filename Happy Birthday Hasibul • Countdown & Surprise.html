@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Hasibul! ⏳🎉</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cinzel, Montserrat, Bebas Neue, Dancing Script, Poppins, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@700;800&family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@700;800&family=Montserrat:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. GLOBAL THEME & MIDNIGHT INDIGO BACKDROP
+           ========================================================= */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #070b19 0%, #0d142e 50%, #131b3a 100%);
+            background-attachment: fixed;
+            color: #f8fafc;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* Font Utilities */
+        .font-cinzel { font-family: 'Cinzel', Georgia, serif; }
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+        .font-bebas { font-family: 'Bebas Neue', Impact, sans-serif; letter-spacing: 0.06em; }
+        .font-script { font-family: 'Dancing Script', cursive; }
+        .font-poppins { font-family: 'Poppins', sans-serif; }
+        .font-mono-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Metallic Gold Shimmer Typography */
+        .text-gold-shimmer {
+            background: linear-gradient(120deg, #fef9c3 0%, #facc15 28%, #ffffff 50%, #eab308 72%, #fef08a 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: goldShimmer 4.2s linear infinite;
+            filter: drop-shadow(0 3px 16px rgba(250, 204, 21, 0.35));
+        }
+
+        @keyframes goldShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* Ambient Glow Orbs */
+        .ambient-glow-gold {
+            position: fixed;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90vw;
+            max-width: 560px;
+            height: 45vh;
+            background: radial-gradient(circle, rgba(250, 204, 21, 0.14) 0%, rgba(202, 138, 4, 0.04) 50%, transparent 75%);
+            filter: blur(44px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* =========================================================
+           2. FIXED BACKGROUND FX LAYERS (z-index 1 to 4)
+           ========================================================= */
+        #fireworks-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        #balloon-layer {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        #confetti-layer {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        #cheer-layer {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 4;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        /* =========================================================
+           3. TRANSLUCENT GLASSMORPHIC SURFACES
+           ========================================================= */
+        .glass-card {
+            pointer-events: auto;
+            background: rgba(14, 21, 46, 0.52);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 215, 110, 0.25);
+            border-radius: 24px;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .digit-tile {
+            background: linear-gradient(180deg, rgba(30, 41, 75, 0.62) 0%, rgba(10, 15, 32, 0.88) 100%);
+            border: 1px solid rgba(255, 215, 110, 0.3);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(254, 240, 138, 0.14);
+        }
+
+        /* =========================================================
+           4. LOCK SCREEN MYSTERY GIFT BOX & DRAMATIC 5-4-3-2-1
+           ========================================================= */
+        .gift-float {
+            animation: floatSlow 3.2s ease-in-out infinite;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .gift-wobble {
+            animation: giftShake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
+        }
+
+        @keyframes giftShake {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            20% { transform: scale(1.08) rotate(-7deg); }
+            40% { transform: scale(1.1) rotate(7deg); }
+            60% { transform: scale(1.05) rotate(-5deg); }
+            80% { transform: scale(1.02) rotate(4deg); }
+        }
+
+        .sparkle-burst {
+            position: fixed;
+            pointer-events: none;
+            z-index: 30;
+            font-size: 14px;
+            animation: sparkleFly 0.75s ease-out forwards;
+        }
+
+        @keyframes sparkleFly {
+            0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
+            100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(1.3); }
+        }
+
+        .countdown-pulse {
+            animation: bigDigitPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes bigDigitPop {
+            0% { opacity: 0; transform: scale(0.35); }
+            40% { opacity: 1; transform: scale(1.15); }
+            100% { opacity: 0.95; transform: scale(1); }
+        }
+
+        /* =========================================================
+           5. GLOSSY 3D METALLIC BACKGROUND BALLOONS
+           ========================================================= */
+        .balloon-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            will-change: transform;
+            pointer-events: none;
+        }
+
+        .balloon-oval {
+            position: relative;
+            border-radius: 50% 50% 48% 48% / 44% 44% 56% 56%;
+            box-shadow: inset -8px -12px 18px rgba(0, 0, 0, 0.36),
+                        inset 8px 10px 16px rgba(255, 255, 255, 0.42),
+                        0 10px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .balloon-oval::before {
+            content: '';
+            position: absolute;
+            top: 14%;
+            left: 18%;
+            width: 24%;
+            height: 34%;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.65);
+            transform: rotate(-22deg);
+            filter: blur(0.6px);
+        }
+
+        .balloon-knot {
+            width: 10px;
+            height: 7px;
+            margin: -1px auto 0;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        .balloon-string {
+            display: block;
+            margin: 0 auto;
+            width: 22px;
+            height: 54px;
+            overflow: visible;
+        }
+
+        .confetti-bit {
+            position: absolute;
+            pointer-events: none;
+            border-radius: 2px;
+            animation: confettiBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes confettiBurst {
+            0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+            100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.5); }
+        }
+
+        .pop-cheer-badge {
+            position: absolute;
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: #fef08a;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 14px rgba(250, 204, 21, 0.85);
+            white-space: nowrap;
+            pointer-events: none;
+            animation: cheerFloat 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes cheerFloat {
+            0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
+            20% { opacity: 1; transform: translate(-50%, -16px) scale(1.15); }
+            100% { opacity: 0; transform: translate(-50%, -72px) scale(0.95); }
+        }
+
+        /* =========================================================
+           6. INTERACTIVE BIRTHDAY CAKE CANDLES & SMOKE
+           ========================================================= */
+        .cake-box {
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .flame {
+            transform-origin: center bottom;
+            animation: flameFlicker 0.5s ease-in-out infinite alternate;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .flame-2 { animation-delay: 0.15s; }
+        .flame-3 { animation-delay: 0.3s; }
+
+        @keyframes flameFlicker {
+            0% { transform: scale(1) rotate(-3deg); opacity: 0.95; }
+            50% { transform: scale(1.08, 0.92) rotate(3deg); opacity: 1; }
+            100% { transform: scale(0.95, 1.06) rotate(-1deg); opacity: 0.9; }
+        }
+
+        .candles-out .flame {
+            opacity: 0 !important;
+            transform: scale(0) !important;
+            animation: none !important;
+        }
+
+        .smoke-puff {
+            opacity: 0;
+        }
+
+        .candles-out .smoke-puff {
+            animation: smokeRise 2s ease-out forwards;
+        }
+
+        @keyframes smokeRise {
+            0% { opacity: 0; transform: translateY(0) scale(0.5); }
+            25% { opacity: 0.85; transform: translateY(-10px) scale(1); }
+            100% { opacity: 0; transform: translateY(-42px) scale(1.7); }
+        }
+
+        /* Screen Fade Transitions */
+        .screen-fade-in {
+            animation: screenReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes screenReveal {
+            0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Gold Glow -->
+    <div class="ambient-glow-gold"></div>
+
+    <!-- Layer 1: Full-Screen Stars & Fireworks Canvas -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Layer 2: Background Floating Glossy Balloons -->
+    <div id="balloon-layer" aria-hidden="true"></div>
+
+    <!-- Layer 3: Confetti Burst Particles -->
+    <div id="confetti-layer" aria-hidden="true"></div>
+
+    <!-- Layer 4: Floating Pop Cheer Labels -->
+    <div id="cheer-layer" aria-hidden="true"></div>
+
+    <!-- Subtle Corner Gear Icon (Visible in ?locked=1 mode so sender can still access settings) -->
+    <button id="btn-corner-gear" type="button" onclick="window.App.openShareModal()"
+        class="hidden fixed top-3 right-3 z-40 w-8 h-8 rounded-full bg-white/[0.05] hover:bg-white/15 border border-white/10 text-slate-400 hover:text-yellow-300 flex items-center justify-center transition cursor-pointer"
+        title="Settings & Share" aria-label="Settings">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+    </button>
+
+    <!-- =========================================================
+         PART 1: MIDNIGHT COUNTDOWN LOCK SCREEN (#lock-screen)
+         ========================================================= -->
+    <section id="lock-screen" class="relative z-10 min-h-[100dvh] w-full flex flex-col items-center justify-center px-4 py-6">
+        <div class="glass-card w-full max-w-md p-5 sm:p-7 text-center relative overflow-hidden">
+            <!-- Top Gold Shimmer Line -->
+            <div class="absolute top-0 inset-x-10 h-[1.5px] bg-gradient-to-r from-transparent via-yellow-400/80 to-transparent"></div>
+
+            <!-- Glowing Pill Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-yellow-400/15 border border-yellow-400/40 text-yellow-200 text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase mb-3.5 shadow-[0_0_20px_rgba(250,204,21,0.18)]">
+                <span>🔒 MIDNIGHT SURPRISE • LOCKED</span>
+            </div>
+
+            <!-- Gold Gradient Title -->
+            <h1 class="font-cinzel text-2xl sm:text-3xl font-extrabold text-gold-shimmer leading-tight">
+                Something Special Awaits <span class="recipient-name">Hasibul</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-xs sm:text-sm text-slate-300/90 font-medium mt-1.5 mb-5">
+                Unlocks automatically at 12:00 AM • From <span class="sender-name text-yellow-300 font-semibold">Suhaeb</span>
+            </p>
+
+            <!-- 4 Glassmorphic Tabular-Numeral Countdown Tiles -->
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 mb-4">
+                <div class="digit-tile rounded-2xl py-3 px-1 flex flex-col items-center justify-center">
+                    <span id="cd-days" class="font-mono-num text-2xl sm:text-3xl font-extrabold text-yellow-300 leading-none">00</span>
+                    <span class="text-[9px] sm:text-[10px] font-bold tracking-[0.16em] text-slate-400 uppercase mt-1.5">DAYS</span>
+                </div>
+                <div class="digit-tile rounded-2xl py-3 px-1 flex flex-col items-center justify-center">
+                    <span id="cd-hours" class="font-mono-num text-2xl sm:text-3xl font-extrabold text-yellow-300 leading-none">00</span>
+                    <span class="text-[9px] sm:text-[10px] font-bold tracking-[0.16em] text-slate-400 uppercase mt-1.5">HOURS</span>
+                </div>
+                <div class="digit-tile rounded-2xl py-3 px-1 flex flex-col items-center justify-center">
+                    <span id="cd-mins" class="font-mono-num text-2xl sm:text-3xl font-extrabold text-yellow-300 leading-none">00</span>
+                    <span class="text-[9px] sm:text-[10px] font-bold tracking-[0.16em] text-slate-400 uppercase mt-1.5">MINUTES</span>
+                </div>
+                <div class="digit-tile rounded-2xl py-3 px-1 flex flex-col items-center justify-center">
+                    <span id="cd-secs" class="font-mono-num text-2xl sm:text-3xl font-extrabold text-amber-400 leading-none">00</span>
+                    <span class="text-[9px] sm:text-[10px] font-bold tracking-[0.16em] text-slate-400 uppercase mt-1.5">SECONDS</span>
+                </div>
+            </div>
+
+            <!-- Live Midnight Progress Bar -->
+            <div class="mb-5">
+                <div class="flex items-center justify-between text-[10px] sm:text-[11px] text-slate-300/80 font-medium mb-1.5 px-0.5">
+                    <span id="target-label">Dec 15, 2026 • 12:00 AM IST</span>
+                    <span id="cd-pct" class="font-mono-num text-yellow-300 font-bold">0%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-950/90 border border-white/15 overflow-hidden p-[1px]">
+                    <div id="cd-progress-fill" class="h-full rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-yellow-200 shadow-[0_0_12px_rgba(250,204,21,0.6)] transition-all duration-500" style="width: 10%;"></div>
+                </div>
+            </div>
+
+            <!-- Interactive 3D Mystery Gift Box -->
+            <div id="mystery-gift-btn" onclick="window.App.tapMysteryGift(event)" role="button" tabindex="0"
+                class="rounded-2xl p-4 bg-gradient-to-br from-slate-900/75 via-indigo-950/60 to-slate-900/85 border border-yellow-400/35 hover:border-yellow-400/65 shadow-[0_12px_30px_rgba(0,0,0,0.5)] cursor-pointer transition active:scale-[0.98]">
+                <div class="flex items-center gap-3.5 text-left">
+                    <div class="gift-float w-16 h-16 sm:w-20 sm:h-20 shrink-0 relative flex items-center justify-center">
+                        <div class="absolute inset-1 rounded-full bg-yellow-400/20 blur-xl"></div>
+                        <span class="text-5xl sm:text-6xl relative z-10 drop-shadow-[0_8px_16px_rgba(0,0,0,0.65)]">🎁</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-yellow-300/90 mb-1">
+                            ✨ MYSTERY SURPRISE VAULT
+                        </div>
+                        <p id="gift-hint-text" class="text-xs sm:text-sm font-semibold text-slate-100 leading-snug">
+                            Patience brother! Unlocks at 12:00 AM ⏳
+                        </p>
+                        <p class="text-[11px] text-slate-400 mt-1">
+                            Tap the gift box for a hint
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Action Bar -->
+            <div class="mt-5 flex flex-col sm:flex-row items-center gap-2.5">
+                <button id="btn-share-locked" type="button" onclick="window.App.openShareModal()"
+                    class="w-full sm:flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-[0_10px_26px_rgba(250,204,21,0.35)] hover:brightness-105 active:scale-95 transition cursor-pointer">
+            <!-- Bottom Action Bar (Strictly Locked — Share / Set Timer Only) -->
+            <div class="mt-5">
+                <button id="btn-share-locked" type="button" onclick="window.App.openShareModal()"
+                    class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-[0_10px_26px_rgba(250,204,21,0.35)] hover:brightness-105 active:scale-95 transition cursor-pointer">
+                    🔗 Share / Set Timer
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         DRAMATIC 5-4-3-2-1 FINAL COUNTDOWN OVERLAY (#dramatic-overlay)
+         ========================================================= -->
+    <div id="dramatic-overlay" class="hidden fixed inset-0 z-50 bg-[#070b19]/92 backdrop-blur-xl flex flex-col items-center justify-center px-4 text-center">
+        <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.28em] text-yellow-300 mb-3">
+            GET READY <span class="recipient-name">HASIBUL</span> • UNLOCKING IN
+        </p>
+        <div id="dramatic-number" class="font-mono-num text-8xl sm:text-9xl font-extrabold text-gold-shimmer leading-none my-2">
+            5
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300 mt-4">
+            Turn your volume up for the celebration! 🔊✨
+        </p>
+    </div>
+
+    <!-- =========================================================
+         PART 2: FULL-SCREEN CELEBRATION SCREEN (#celebration-screen)
+         ========================================================= -->
+    <section id="celebration-screen" class="hidden relative z-10 min-h-screen w-full" style="pointer-events: none;">
+
+        <!-- Top Floating Control Bar (z-index: 20) -->
+        <header class="sticky top-0 z-20 w-full max-w-md mx-auto px-4 pt-3 pb-1 flex items-center justify-between gap-1.5" style="pointer-events: auto;">
+            <button id="btn-music-toggle" type="button" onclick="window.App.toggleMusic()"
+                class="py-2 px-3 rounded-full bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 text-slate-950 font-extrabold text-[11px] sm:text-xs shadow-lg active:scale-95 transition cursor-pointer flex items-center gap-1">
+                <span id="music-btn-icon">🎵</span>
+                <span id="music-btn-label">Play Music</span>
+            </button>
+
+            <button id="btn-more-balloons" type="button" onclick="window.App.spawnBalloonBurst(15)"
+                class="py-2 px-3 rounded-full bg-indigo-950/85 hover:bg-indigo-900 border border-yellow-400/40 text-yellow-200 font-bold text-[11px] sm:text-xs shadow-lg active:scale-95 transition cursor-pointer">
+                🎈 +15 Balloons
+            </button>
+
+            <div class="py-2 px-2.5 rounded-full bg-slate-950/80 border border-white/15 text-[11px] font-bold text-yellow-200 shadow-lg">
+                🎈 Popped: <span id="popped-counter" class="text-yellow-400 font-mono-num">0</span>
+            </div>
+
+            <button id="btn-back-timer" type="button" onclick="window.App.showTimerView()"
+                class="py-2 px-2.5 rounded-full bg-slate-950/80 hover:bg-slate-900 border border-white/15 text-slate-200 font-bold text-[11px] sm:text-xs shadow-lg active:scale-95 transition cursor-pointer">
+                ⏳ Timer
+            </button>
+        </header>
+
+        <!-- Scrollable Foreground Cards Container (pointer-events: none on outer wrapper) -->
+        <div class="w-full max-w-md mx-auto px-4 pt-3 pb-10 flex flex-col gap-4" style="pointer-events: none;">
+
+            <!-- Card 1: Hero Card -->
+            <div class="glass-card p-5 sm:p-6 text-center relative overflow-hidden">
+                <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-yellow-400/15 border border-yellow-400/45 text-yellow-200 text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase mb-3">
+                    <span>DECEMBER 15 • DAY ONE BROTHER</span>
+                </div>
+
+                <h1 class="font-cinzel text-3xl sm:text-4xl font-extrabold text-gold-shimmer leading-tight">
+                    HAPPY BIRTHDAY <span class="recipient-name-upper">HASIBUL</span> 👑
+                </h1>
+
+                <p class="text-xs sm:text-sm text-slate-200/90 font-medium mt-2">
+                    Celebrating loyalty, brotherhood, and your biggest year ahead!
+                </p>
+                <p class="text-[11px] text-yellow-200/80 mt-1.5">
+                    Tap any balloon floating behind the cards to pop it! 🎈✨
+                </p>
+            </div>
+
+            <!-- Card 2: Interactive Birthday Cake Card -->
+            <div class="glass-card p-5 sm:p-6 text-center">
+                <div id="wish-made-banner" class="hidden mb-3 py-2.5 px-3.5 rounded-xl bg-yellow-400/15 border border-yellow-300/45 text-yellow-100 text-xs font-semibold">
+                    Wish Made! May every dream come true, Brother! ✨
+                </div>
+
+                <div id="cake-interactive" onclick="window.App.toggleCandles()" role="button" tabindex="0" aria-label="Interactive Birthday Cake"
+                    class="cake-box mx-auto w-52 h-44 flex items-center justify-center active:scale-95 transition">
+                    <svg viewBox="0 0 240 200" class="w-full h-full drop-shadow-[0_12px_24px_rgba(0,0,0,0.65)]">
+                        <!-- Plate -->
+                        <ellipse cx="120" cy="183" rx="94" ry="11" fill="#cbd5e1" opacity="0.22"/>
+                        <ellipse cx="120" cy="180" rx="86" ry="9" fill="#e2e8f0" stroke="#facc15" stroke-width="1.5"/>
+
+                        <!-- Bottom Tier -->
+                        <rect x="42" y="128" width="156" height="49" rx="10" fill="#1e3a8a" stroke="#facc15" stroke-width="2"/>
+                        <path d="M42 138 Q55 151 68 138 T94 138 T120 138 T146 138 T172 138 T198 138 L198 128 L42 128 Z" fill="#fef08a"/>
+                        <circle cx="68" cy="159" r="3.5" fill="#facc15"/>
+                        <circle cx="94" cy="159" r="3.5" fill="#f43f5e"/>
+                        <circle cx="120" cy="159" r="3.5" fill="#facc15"/>
+                        <circle cx="146" cy="159" r="3.5" fill="#f43f5e"/>
+                        <circle cx="172" cy="159" r="3.5" fill="#facc15"/>
+
+                        <!-- Top Tier -->
+                        <rect x="64" y="84" width="112" height="44" rx="9" fill="#312e81" stroke="#fde047" stroke-width="2"/>
+                        <path d="M64 94 Q75 106 86 94 T108 94 T130 94 T152 94 T176 94 L176 84 L64 84 Z" fill="#f472b6"/>
+
+                        <!-- 3 Candles -->
+                        <rect x="85" y="48" width="10" height="36" rx="3" fill="#fef08a" stroke="#ca8a04" stroke-width="1"/>
+                        <line x1="90" y1="48" x2="90" y2="42" stroke="#94a3b8" stroke-width="1.5"/>
+
+                        <rect x="115" y="42" width="10" height="42" rx="3" fill="#f43f5e" stroke="#fda4af" stroke-width="1"/>
+                        <line x1="120" y1="42" x2="120" y2="36" stroke="#94a3b8" stroke-width="1.5"/>
+
+                        <rect x="145" y="48" width="10" height="36" rx="3" fill="#38bdf8" stroke="#bae6fd" stroke-width="1"/>
+                        <line x1="150" y1="48" x2="150" y2="42" stroke="#94a3b8" stroke-width="1.5"/>
+
+                        <!-- Glowing Flames -->
+                        <g class="flame">
+                            <ellipse cx="90" cy="34" rx="7.5" ry="11.5" fill="#facc15" opacity="0.42"/>
+                            <path d="M90 24 C95 31, 95 39, 90 42 C85 39, 85 31, 90 24 Z" fill="#fb923c"/>
+                            <path d="M90 29 C92.5 33, 92.5 38, 90 40 C87.5 38, 87.5 33, 90 29 Z" fill="#fef08a"/>
+                        </g>
+                        <g class="flame flame-2">
+                            <ellipse cx="120" cy="28" rx="8.5" ry="12.5" fill="#facc15" opacity="0.48"/>
+                            <path d="M120 17 C126 25, 126 33, 120 36 C114 33, 114 25, 120 17 Z" fill="#fb923c"/>
+                            <path d="M120 23 C123 27, 123 32, 120 34 C117 32, 117 27, 120 23 Z" fill="#fef08a"/>
+                        </g>
+                        <g class="flame flame-3">
+                            <ellipse cx="150" cy="34" rx="7.5" ry="11.5" fill="#facc15" opacity="0.42"/>
+                            <path d="M150 24 C155 31, 155 39, 150 42 C145 39, 145 31, 150 24 Z" fill="#fb923c"/>
+                            <path d="M150 29 C152.5 33, 152.5 38, 150 40 C147.5 38, 147.5 33, 150 29 Z" fill="#fef08a"/>
+                        </g>
+
+                        <!-- Rising Smoke Puffs -->
+                        <path class="smoke-puff" d="M90 40 Q85 30 92 22 T88 8" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+                        <path class="smoke-puff" d="M120 34 Q126 24 118 16 T122 2" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+                        <path class="smoke-puff" d="M150 40 Q144 30 152 22 T148 8" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <button id="btn-blow-candles" type="button" onclick="window.App.toggleCandles()"
+                    class="mt-2 w-full py-3 px-5 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg hover:brightness-110 active:scale-95 transition cursor-pointer">
+                    🕯️ Blow Candles
+                </button>
+            </div>
+
+            <!-- Card 3: Swipeable 5-Font Motivational Wishes Deck -->
+            <div id="wish-deck-card" class="glass-card p-5 sm:p-6 transition-all duration-300">
+                <div class="flex items-center justify-between mb-3">
+                    <span id="wish-font-badge" class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-yellow-300 font-bold">
+                        Wish 1 of 5 • Cinzel
+                    </span>
+                    <span class="text-[11px] text-slate-300/80">Swipe or tap →</span>
+                </div>
+
+                <div id="wish-swipe-zone" class="min-h-[138px] flex flex-col items-center justify-center text-center px-1 py-2">
+                    <p id="wish-quote-text" class="font-cinzel text-base sm:text-lg font-bold text-yellow-100 leading-relaxed">
+                        “Dream big, stay humble, and never stop believing in yourself. You have the heart of a champion and the power to conquer every goal. Keep rising, brother—this is your year to shine!”
+                    </p>
+                    <p class="mt-3 text-xs sm:text-sm font-semibold text-yellow-300">
+                        — From your brother, <span class="sender-name">Suhaeb</span>
+                    </p>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between gap-2">
+                    <button id="btn-wish-prev" type="button" onclick="window.App.prevWish()"
+                        class="py-2 px-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-slate-100 active:scale-95 transition cursor-pointer">
+                        ◀ Prev
+                    </button>
+
+                    <div id="wish-progress-dots" class="flex items-center gap-2"></div>
+
+                    <button id="btn-wish-next" type="button" onclick="window.App.nextWish()"
+                        class="py-2 px-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-yellow-300/40 text-xs font-bold text-yellow-200 active:scale-95 transition cursor-pointer">
+                        Next ▶
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 4: Bottom Share Card -->
+            <div class="glass-card p-4 text-center">
+                <button id="btn-share-celebration" type="button" onclick="window.App.openShareModal()"
+                    class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-[0_10px_28px_rgba(250,204,21,0.35)] hover:brightness-105 active:scale-95 transition cursor-pointer">
+                    🔗 Share This Surprise
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SHARE & CUSTOMIZE MODAL (#share-modal)
+         ========================================================= -->
+    <div id="share-modal" class="hidden fixed inset-0 z-50 items-end sm:items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-4">
+        <div class="glass-card w-full max-w-md p-5 sm:p-6 max-h-[92dvh] overflow-y-auto relative border border-yellow-400/40 bg-[#0b1024]/95">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <h2 class="font-cinzel text-lg sm:text-xl font-bold text-gold-shimmer">Share Locked Birthday Link</h2>
+                    <p class="text-[11px] text-slate-400">Customize details &amp; copy the midnight-locked URL</p>
+                </div>
+                <button id="btn-close-share" type="button" onclick="window.App.closeShareModal()"
+                    class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center text-sm font-bold cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <div class="space-y-3 text-left">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-yellow-200/90 mb-1">Recipient Name</label>
+                        <input id="inp-recipient" type="text" value="Hasibul" placeholder="Hasibul"
+                            class="w-full px-3 py-2 rounded-xl bg-slate-950/90 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-yellow-400">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-yellow-200/90 mb-1">Sender Name</label>
+                        <input id="inp-sender" type="text" value="Suhaeb" placeholder="Suhaeb"
+                            class="w-full px-3 py-2 rounded-xl bg-slate-950/90 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-yellow-400">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-semibold text-yellow-200/90 mb-1">Target Date &amp; Time</label>
+                    <input id="inp-target-time" type="datetime-local" value="2026-12-15T00:00"
+                        class="w-full px-3 py-2 rounded-xl bg-slate-950/90 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-yellow-400">
+                </div>
+            </div>
+
+            <!-- Live Generated URL Box -->
+            <div class="mt-4 p-3 rounded-2xl bg-slate-950/95 border border-yellow-400/35">
+                <div class="flex items-center justify-between mb-1">
+                    <span class="text-[10px] uppercase tracking-wider font-bold text-yellow-300">Shareable Locked URL</span>
+                    <span id="copy-status-badge" class="hidden text-[10px] font-bold text-emerald-400">✓ Copied!</span>
+                </div>
+                <p id="generated-share-url" class="font-mono-num text-[11px] text-slate-200 break-all leading-relaxed select-all"></p>
+            </div>
+
+            <div class="mt-4 flex flex-col sm:flex-row gap-2">
+                <button id="btn-copy-link" type="button" onclick="window.App.copyShareLink()"
+                    class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm hover:brightness-105 active:scale-95 transition cursor-pointer">
+                    📋 Copy Link
+                </button>
+                <button id="btn-whatsapp-share" type="button" onclick="window.App.shareOnWhatsApp()"
+                    class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm active:scale-95 transition cursor-pointer">
+                    💬 Share on WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            /* =========================================================
+               1. CONFIGURATION & URL PARAMETER PARSING
+               ========================================================= */
+            const DEFAULT_TARGET_ISO = '2026-12-15T00:00:00+05:30';
+            const urlParams = new URLSearchParams(window.location.search);
+
+            const state = {
+                to: (urlParams.get('to') || urlParams.get('name') || 'Hasibul').trim() || 'Hasibul',
+                from: (urlParams.get('from') || 'Suhaeb').trim() || 'Suhaeb',
+                timeParam: urlParams.get('t') || DEFAULT_TARGET_ISO,
+                isLockedParam: urlParams.get('locked') === '1',
+                targetMs: Date.parse(DEFAULT_TARGET_ISO),
+                startWindowMs: 0,
+                isCelebrationActive: false,
+                isDramaticRunning: false,
+                hintIdx: 0,
+                poppedCount: 0,
+                candlesBlown: false,
+                wishIdx: 0
+            };
+
+            // Parse 't' as either ISO date string or millisecond timestamp
+            if (/^\d+$/.test(state.timeParam)) {
+                const numericMs = Number(state.timeParam);
+                if (!isNaN(numericMs) && numericMs > 0) {
+                    state.targetMs = numericMs;
+                }
+            } else {
+                const parsedMs = Date.parse(state.timeParam);
+                if (!isNaN(parsedMs)) {
+                    state.targetMs = parsedMs;
+                }
+            }
+            state.startWindowMs = Math.min(Date.now() - 3600 * 1000, state.targetMs - 24 * 3600 * 1000);
+
+            /* =========================================================
+               2. WEB AUDIO API SYNTHESIZER (WRAPPED IN TRY/CATCH)
+               ========================================================= */
+            let audioCtx = null;
+            let musicPlaying = false;
+            let musicTimeout = null;
+            let melodyNoteIdx = 0;
+
+            const HBD_MELODY = [
+                [261.63, 0.28], [261.63, 0.16], [293.66, 0.44], [261.63, 0.44], [349.23, 0.44], [329.63, 0.85],
+                [261.63, 0.28], [261.63, 0.16], [293.66, 0.44], [261.63, 0.44], [392.00, 0.44], [349.23, 0.85],
+                [261.63, 0.28], [261.63, 0.16], [523.25, 0.44], [440.00, 0.44], [349.23, 0.44], [329.63, 0.44], [293.66, 0.85],
+                [466.16, 0.28], [466.16, 0.16], [440.00, 0.44], [349.23, 0.44], [392.00, 0.44], [349.23, 0.98]
+            ];
+
+            function ensureAudioContext() {
+                try {
+                    if (!audioCtx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (AudioCtx) audioCtx = new AudioCtx();
+                    }
+                    if (audioCtx && audioCtx.state === 'suspended') {
+                        audioCtx.resume().catch(() => {});
+                    }
+                } catch (e) {}
+                return audioCtx;
+            }
+
+            function playSynthNote(freq, dur, waveType, peakGain) {
+                try {
+                    const ctx = ensureAudioContext();
+                    if (!ctx) return;
+                    const now = ctx.currentTime;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = waveType;
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.025);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + dur + 0.03);
+                } catch (e) {}
+            }
+
+            function scheduleNextMelodyNote() {
+                if (!musicPlaying) return;
+                const [freq, dur] = HBD_MELODY[melodyNoteIdx];
+                // Warm lead note + soft bass pad chord
+                playSynthNote(freq, dur * 0.9, 'triangle', 0.12);
+                playSynthNote(freq * 0.5, dur * 0.95, 'sine', 0.05);
+                melodyNoteIdx = (melodyNoteIdx + 1) % HBD_MELODY.length;
+                const delayMs = melodyNoteIdx === 0 ? 950 : dur * 1000;
+                musicTimeout = setTimeout(scheduleNextMelodyNote, delayMs);
+            }
+
+            function updateMusicButtonUI() {
+                const icon = document.getElementById('music-btn-icon');
+                const label = document.getElementById('music-btn-label');
+                if (icon) icon.textContent = musicPlaying ? '🔊' : '🎵';
+                if (label) label.textContent = musicPlaying ? 'Mute' : 'Play Music';
+            }
+
+            function startMusic() {
+                ensureAudioContext();
+                if (musicPlaying) return;
+                musicPlaying = true;
+                updateMusicButtonUI();
+                scheduleNextMelodyNote();
+            }
+
+            function stopMusic() {
+                musicPlaying = false;
+                if (musicTimeout) clearTimeout(musicTimeout);
+                updateMusicButtonUI();
+            }
+
+            function playPopAudio() {
+                try {
+                    const ctx = ensureAudioContext();
+                    if (!ctx) return;
+                    const now = ctx.currentTime;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(580, now);
+                    osc.frequency.exponentialRampToValueAtTime(85, now + 0.09);
+                    gain.gain.setValueAtTime(0.25, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                } catch (e) {}
+            }
+
+            function playCelebratoryChime() {
+                playSynthNote(523.25, 0.35, 'triangle', 0.14);
+                setTimeout(() => playSynthNote(659.25, 0.35, 'triangle', 0.14), 110);
+                setTimeout(() => playSynthNote(783.99, 0.45, 'triangle', 0.14), 220);
+                setTimeout(() => playSynthNote(1046.50, 0.75, 'triangle', 0.16), 340);
+            }
+
+            function playTickBeep(isFinal) {
+                playSynthNote(isFinal ? 880 : 440, isFinal ? 0.35 : 0.14, 'sine', 0.14);
+            }
+
+            /* =========================================================
+               3. LAYER 1: STARS & FIREWORKS CANVAS
+               ========================================================= */
+            const fwCanvas = document.getElementById('fireworks-canvas');
+            const fwCtx = fwCanvas ? fwCanvas.getContext('2d') : null;
+            let starField = [];
+            let fireworkSparks = [];
+            const SPARK_COLORS = ['#facc15', '#f43f5e', '#38bdf8', '#a855f7', '#34d399', '#fb923c', '#fef08a'];
+
+            function resizeCanvas() {
+                if (!fwCanvas) return;
+                fwCanvas.width = window.innerWidth;
+                fwCanvas.height = window.innerHeight;
+                starField = [];
+                const count = Math.min(75, Math.floor((fwCanvas.width * fwCanvas.height) / 13500));
+                for (let i = 0; i < count; i++) {
+                    starField.push({
+                        x: Math.random() * fwCanvas.width,
+                        y: Math.random() * fwCanvas.height,
+                        r: Math.random() * 1.6 + 0.4,
+                        phase: Math.random() * Math.PI * 2,
+                        speed: Math.random() * 0.03 + 0.01
+                    });
+                }
+            }
+
+            function spawnFireworkAt(x, y, sparkCount) {
+                const mainColor = SPARK_COLORS[Math.floor(Math.random() * SPARK_COLORS.length)];
+                for (let i = 0; i < sparkCount; i++) {
+                    const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.22;
+                    const speed = Math.random() * 4.8 + 1.5;
+                    fireworkSparks.push({
+                        x,
+                        y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        alpha: 1,
+                        decay: Math.random() * 0.018 + 0.012,
+                        color: Math.random() > 0.25 ? mainColor : '#fef08a',
+                        size: Math.random() * 2.5 + 1.3
+                    });
+                }
+            }
+
+            function launchFireworksSalvo(volleys) {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                for (let i = 0; i < volleys; i++) {
+                    setTimeout(() => {
+                        spawnFireworkAt(
+                            w * (0.14 + Math.random() * 0.72),
+                            h * (0.12 + Math.random() * 0.42),
+                            44
+                        );
+                    }, i * 230);
+                }
+            }
+
+            function renderCanvasLoop() {
+                if (fwCtx && fwCanvas) {
+                    fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+                    for (let i = 0; i < starField.length; i++) {
+                        const s = starField[i];
+                        s.phase += s.speed;
+                        fwCtx.globalAlpha = 0.35 + 0.45 * Math.sin(s.phase);
+                        fwCtx.fillStyle = '#fef9c3';
+                        fwCtx.beginPath();
+                        fwCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                        fwCtx.fill();
+                    }
+
+                    for (let i = fireworkSparks.length - 1; i >= 0; i--) {
+                        const p = fireworkSparks[i];
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.055;
+                        p.vx *= 0.985;
+                        p.alpha -= p.decay;
+                        if (p.alpha <= 0) {
+                            fireworkSparks.splice(i, 1);
+                            continue;
+                        }
+                        fwCtx.globalAlpha = p.alpha;
+                        fwCtx.fillStyle = p.color;
+                        fwCtx.beginPath();
+                        fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                        fwCtx.fill();
+                    }
+                    fwCtx.globalAlpha = 1;
+                }
+                requestAnimationFrame(renderCanvasLoop);
+            }
+
+            /* =========================================================
+               4. LAYER 2, 3, 4: BACKGROUND BALLOONS, CONFETTI & CHEERS
+               ========================================================= */
+            const balloonLayer = document.getElementById('balloon-layer');
+            const confettiLayer = document.getElementById('confetti-layer');
+            const cheerLayer = document.getElementById('cheer-layer');
+            let activeBalloons = [];
+            let balloonSpawnTimer = null;
+            let autoFireworkTimer = null;
+
+            const BALLOON_STYLES = [
+                { bg: 'radial-gradient(circle at 30% 25%, #fef08a 0%, #facc15 45%, #a16207 100%)', knot: '#ca8a04' }, // Gold
+                { bg: 'radial-gradient(circle at 30% 25%, #fda4af 0%, #e11d48 48%, #881337 100%)', knot: '#be123c' }, // Crimson Red
+                { bg: 'radial-gradient(circle at 30% 25%, #93c5fd 0%, #2563eb 48%, #1e3a8a 100%)', knot: '#1d4ed8' }, // Royal Blue
+                { bg: 'radial-gradient(circle at 30% 25%, #6ee7b7 0%, #10b981 48%, #064e3b 100%)', knot: '#047857' }, // Emerald
+                { bg: 'radial-gradient(circle at 30% 25%, #d8b4fe 0%, #9333ea 48%, #4c1d95 100%)', knot: '#6d28d9' }, // Purple
+                { bg: 'radial-gradient(circle at 30% 25%, #fdba74 0%, #f97316 48%, #9a3412 100%)', knot: '#c2410c' }, // Coral
+                { bg: 'radial-gradient(circle at 30% 25%, #5eead4 0%, #14b8a6 48%, #115e59 100%)', knot: '#0f766e' }  // Teal
+            ];
+
+            const POP_CHEERS = ['+1 🎈', 'HBD! 🎉', '👑', '🔥', 'BRO! 🤝'];
+
+            function spawnConfetti(x, y, count) {
+                if (!confettiLayer) return;
+                for (let i = 0; i < count; i++) {
+                    const bit = document.createElement('div');
+                    bit.className = 'confetti-bit';
+                    const angle = Math.random() * Math.PI * 2;
+                    const dist = 35 + Math.random() * 90;
+                    const dx = Math.cos(angle) * dist;
+                    const dy = Math.sin(angle) * dist + 25;
+                    const rot = (Math.random() - 0.5) * 540;
+                    bit.style.left = `${x}px`;
+                    bit.style.top = `${y}px`;
+                    bit.style.width = `${6 + Math.random() * 5}px`;
+                    bit.style.height = `${4 + Math.random() * 4}px`;
+                    bit.style.backgroundColor = SPARK_COLORS[Math.floor(Math.random() * SPARK_COLORS.length)];
+                    bit.style.setProperty('--dx', `${dx.toFixed(1)}px`);
+                    bit.style.setProperty('--dy', `${dy.toFixed(1)}px`);
+                    bit.style.setProperty('--rot', `${rot.toFixed(0)}deg`);
+                    confettiLayer.appendChild(bit);
+                    setTimeout(() => bit.remove(), 920);
+                }
+            }
+
+            function spawnCheerLabel(x, y) {
+                if (!cheerLayer) return;
+                const badge = document.createElement('div');
+                badge.className = 'pop-cheer-badge';
+                badge.textContent = POP_CHEERS[Math.floor(Math.random() * POP_CHEERS.length)];
+                badge.style.left = `${x}px`;
+                badge.style.top = `${y}px`;
+                cheerLayer.appendChild(badge);
+                setTimeout(() => badge.remove(), 1180);
+            }
+
+            function spawnBalloon(distributeAcrossScreen) {
+                if (!balloonLayer || !state.isCelebrationActive || activeBalloons.length > 44) return;
+
+                const width = Math.round(48 + Math.random() * 18);
+                const height = Math.round(width * 1.25);
+                const style = BALLOON_STYLES[Math.floor(Math.random() * BALLOON_STYLES.length)];
+
+                const vw = window.innerWidth;
+                const vh = window.innerHeight;
+                const baseX = ((4 + Math.random() * 84) / 100) * vw;
+                const startY = distributeAcrossScreen
+                    ? (0.04 + Math.random() * 0.88) * vh
+                    : vh + 24;
+
+                const el = document.createElement('div');
+                el.className = 'balloon-item';
+                el.innerHTML = `
+                    <div class="balloon-oval" style="width:${width}px;height:${height}px;background:${style.bg};"></div>
+                    <div class="balloon-knot" style="background:${style.knot};"></div>
+                    <svg class="balloon-string" viewBox="0 0 22 54">
+                        <path d="M11 0 Q4 14 11 27 T11 54" fill="none" stroke="rgba(255,255,255,0.48)" stroke-width="1.5"/>
+                    </svg>
+                `;
+
+                const balloonObj = {
+                    el,
+                    baseX,
+                    y: startY,
+                    speed: 0.78 + Math.random() * 0.95,
+                    swayAmp: 10 + Math.random() * 16,
+                    swayFreq: 0.015 + Math.random() * 0.014,
+                    phase: Math.random() * Math.PI * 2,
+                    popped: false
+                };
+
+                el.style.transform = `translate3d(${baseX}px, ${startY}px, 0)`;
+                balloonLayer.appendChild(el);
+                activeBalloons.push(balloonObj);
+            }
+
+            function popBalloonObj(balloonObj) {
+                if (!balloonObj || balloonObj.popped) return;
+                balloonObj.popped = true;
+
+                const oval = balloonObj.el.querySelector('.balloon-oval');
+                const rect = (oval || balloonObj.el).getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+
+                state.poppedCount++;
+                const counterEl = document.getElementById('popped-counter');
+                if (counterEl) counterEl.textContent = state.poppedCount;
+
+                playPopAudio();
+                spawnConfetti(cx, cy, 18);
+                spawnCheerLabel(cx, cy);
+                spawnFireworkAt(cx, cy, 16);
+
+                balloonObj.el.remove();
+                activeBalloons = activeBalloons.filter(b => b !== balloonObj);
+                spawnBalloon(false);
+            }
+
+            function renderBalloonsLoop() {
+                const vw = window.innerWidth;
+                for (let i = activeBalloons.length - 1; i >= 0; i--) {
+                    const b = activeBalloons[i];
+                    if (b.popped) {
+                        activeBalloons.splice(i, 1);
+                        continue;
+                    }
+                    b.y -= b.speed;
+                    b.phase += b.swayFreq;
+                    const x = Math.max(4, Math.min(vw - 68, b.baseX + Math.sin(b.phase) * b.swayAmp));
+                    b.el.style.transform = `translate3d(${x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
+
+                    if (b.y < -150) {
+                        b.el.remove();
+                        activeBalloons.splice(i, 1);
+                        if (state.isCelebrationActive) spawnBalloon(false);
+                    }
+                }
+                requestAnimationFrame(renderBalloonsLoop);
+            }
+
+            // Document-level pointerdown bounding-box hit-testing for background balloons
+            document.addEventListener('pointerdown', function (e) {
+                if (!state.isCelebrationActive) return;
+                if (e.target && e.target.closest('button, input, .cake-box, #share-modal')) {
+                    return;
+                }
+
+                const px = e.clientX;
+                const py = e.clientY;
+                const pad = 14;
+
+                for (let i = activeBalloons.length - 1; i >= 0; i--) {
+                    const b = activeBalloons[i];
+                    if (b.popped) continue;
+                    const oval = b.el.querySelector('.balloon-oval');
+                    const rect = (oval || b.el).getBoundingClientRect();
+                    if (
+                        px >= rect.left - pad &&
+                        px <= rect.right + pad &&
+                        py >= rect.top - pad &&
+                        py <= rect.bottom + pad
+                    ) {
+                        popBalloonObj(b);
+                        break;
+                    }
+                }
+            });
+
+            /* =========================================================
+               5. PERSONALIZATION & UI TEXT UPDATES
+               ========================================================= */
+            const GIFT_HINTS = [
+                'Patience brother! Unlocks at 12:00 AM ⏳',
+                'Almost time for the big surprise... 🔥',
+                "Hasibul's day is loading... 👑",
+                'No peeking before midnight! 😉'
+            ];
+
+            function applyPersonalization() {
+                document.querySelectorAll('.recipient-name').forEach(el => { el.textContent = state.to; });
+                document.querySelectorAll('.recipient-name-upper').forEach(el => { el.textContent = state.to.toUpperCase(); });
+                document.querySelectorAll('.sender-name').forEach(el => { el.textContent = state.from; });
+
+                document.title = state.isCelebrationActive
+                    ? `Happy Birthday ${state.to}! 🎉🎂`
+                    : `Countdown for ${state.to} • Unlocks at 12:00 AM`;
+
+                const targetLabel = document.getElementById('target-label');
+                if (targetLabel) {
+                    try {
+                        const d = new Date(state.targetMs);
+                        const dateStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                        const timeStr = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+                        targetLabel.textContent = `${dateStr} • ${timeStr}`;
+                    } catch (err) {
+                        targetLabel.textContent = 'Dec 15, 2026 • 12:00 AM IST';
+                    }
+                }
+
+                // Update Wish 4 dynamically with recipient name
+                WISHES[3].quote = `“May your days be filled with endless laughter, big wins, and memories we'll talk about forever. Happy Birthday, ${state.to}!”`;
+                renderWishCard();
+            }
+
+            /* =========================================================
+               6. 5-FONT MOTIVATIONAL WISHES DECK
+               ========================================================= */
+            const WISHES = [
+                {
+                    fontName: 'Cinzel',
+                    fontClass: 'font-cinzel text-base sm:text-lg font-bold text-yellow-100',
+                    borderColor: 'rgba(255, 215, 110, 0.5)',
+                    quote: '“Dream big, stay humble, and never stop believing in yourself. You have the heart of a champion and the power to conquer every goal. Keep rising, brother—this is your year to shine!”'
+                },
+                {
+                    fontName: 'Montserrat',
+                    fontClass: 'font-montserrat text-sm sm:text-base font-bold text-sky-200',
+                    borderColor: 'rgba(56, 189, 248, 0.5)',
+                    quote: "“A true best friend isn't just there for the good times—he's family for life. Through every ride, every laugh, and every challenge, I've always got your back.”"
+                },
+                {
+                    fontName: 'Bebas Neue',
+                    fontClass: 'font-bebas text-2xl sm:text-3xl text-amber-200 tracking-wider',
+                    borderColor: 'rgba(251, 146, 60, 0.5)',
+                    quote: '“NEW AGE. NEW GOALS. UNSTOPPABLE MINDSET. STEP INTO THIS YEAR WITH CONFIDENCE AND OWN EVERY MOMENT.”'
+                },
+                {
+                    fontName: 'Dancing Script',
+                    fontClass: 'font-script text-2xl sm:text-3xl font-bold text-rose-200',
+                    borderColor: 'rgba(244, 114, 182, 0.5)',
+                    quote: "“May your days be filled with endless laughter, big wins, and memories we'll talk about forever. Happy Birthday, Hasibul!”"
+                },
+                {
+                    fontName: 'Poppins',
+                    fontClass: 'font-poppins text-sm sm:text-base font-semibold text-emerald-200',
+                    borderColor: 'rgba(52, 211, 153, 0.5)',
+                    quote: '“Here\'s to brotherhood, loyalty, and chasing greatness side by side. The best chapter of your life starts right now.”'
+                }
+            ];
+
+            function renderWishCard() {
+                const item = WISHES[state.wishIdx];
+                const card = document.getElementById('wish-deck-card');
+                const badge = document.getElementById('wish-font-badge');
+                const quote = document.getElementById('wish-quote-text');
+                const dots = document.getElementById('wish-progress-dots');
+
+                if (card) card.style.borderColor = item.borderColor;
+                if (badge) badge.textContent = `Wish ${state.wishIdx + 1} of ${WISHES.length} • ${item.fontName}`;
+                if (quote) {
+                    quote.className = `${item.fontClass} leading-relaxed`;
+                    quote.textContent = item.quote;
+                }
+
+                if (dots) {
+                    dots.innerHTML = '';
+                    WISHES.forEach((_, idx) => {
+                        const dot = document.createElement('button');
+                        dot.type = 'button';
+                        dot.setAttribute('aria-label', `Wish ${idx + 1}`);
+                        dot.className = idx === state.wishIdx
+                            ? 'w-5 h-2 rounded-full bg-yellow-400 transition-all cursor-pointer'
+                            : 'w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all cursor-pointer';
+                        dot.onclick = function () {
+                            state.wishIdx = idx;
+                            renderWishCard();
+                        };
+                        dots.appendChild(dot);
+                    });
+                }
+            }
+
+            /* =========================================================
+               7. SCREEN TRANSITIONS & DRAMATIC 5-4-3-2-1 UNLOCK
+               ========================================================= */
+            function enterCelebrationMode(withAudioAutoStart) {
+                if (state.isCelebrationActive) return;
+                state.isCelebrationActive = true;
+                state.isDramaticRunning = false;
+
+                const lockScreen = document.getElementById('lock-screen');
+                const dramaticOverlay = document.getElementById('dramatic-overlay');
+                const celebScreen = document.getElementById('celebration-screen');
+
+                if (lockScreen) lockScreen.classList.add('hidden');
+                if (dramaticOverlay) dramaticOverlay.classList.add('hidden');
+                if (celebScreen) {
+                    celebScreen.classList.remove('hidden');
+                    celebScreen.classList.add('screen-fade-in');
+                }
+
+                applyPersonalization();
+
+                // Spawn 20 glossy balloons across the background immediately
+                for (let i = 0; i < 20; i++) {
+                    spawnBalloon(true);
+                }
+
+                // Grand fireworks & confetti explosion
+                launchFireworksSalvo(6);
+                spawnConfetti(window.innerWidth * 0.5, window.innerHeight * 0.35, 45);
+
+                if (withAudioAutoStart) {
+                    startMusic();
+                }
+
+                // Continuously spawn rising balloons and periodic fireworks
+                if (balloonSpawnTimer) clearInterval(balloonSpawnTimer);
+                balloonSpawnTimer = setInterval(() => {
+                    if (state.isCelebrationActive) spawnBalloon(false);
+                }, 1050);
+
+                if (autoFireworkTimer) clearInterval(autoFireworkTimer);
+                autoFireworkTimer = setInterval(() => {
+                    if (state.isCelebrationActive) {
+                        spawnFireworkAt(
+                            window.innerWidth * (0.15 + Math.random() * 0.7),
+                            window.innerHeight * (0.12 + Math.random() * 0.38),
+                            36
+                        );
+                    }
+                }, 2600);
+            }
+
+            function triggerDramaticCountdown(secondsLeft) {
+                if (state.isDramaticRunning || state.isCelebrationActive) return;
+                state.isDramaticRunning = true;
+
+                const overlay = document.getElementById('dramatic-overlay');
+                const numEl = document.getElementById('dramatic-number');
+                let current = Math.max(1, Math.min(5, Math.ceil(secondsLeft)));
+
+                if (overlay) overlay.classList.remove('hidden');
+
+                function stepDigit() {
+                    if (state.isCelebrationActive) return;
+                    if (numEl) {
+                        numEl.textContent = current;
+                        numEl.classList.remove('countdown-pulse');
+                        void numEl.offsetWidth;
+                        numEl.classList.add('countdown-pulse');
+                    }
+                    playTickBeep(current === 1);
+
+                    if (current <= 1) {
+                        setTimeout(() => {
+                            enterCelebrationMode(true);
+                        }, 900);
+                    } else {
+                        current--;
+                        setTimeout(stepDigit, 1000);
+                    }
+                }
+
+                stepDigit();
+            }
+
+            function updateTimerTick() {
+                if (state.isCelebrationActive || state.isDramaticRunning) return;
+
+                const now = Date.now();
+                const remaining = state.targetMs - now;
+
+                if (remaining <= 0) {
+                    enterCelebrationMode(false);
+                    return;
+                }
+
+                // Trigger dramatic 5-4-3-2-1 overlay in the final 5 seconds
+                if (remaining <= 5000) {
+                    triggerDramaticCountdown(remaining / 1000);
+                    return;
+                }
+
+                const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((remaining / (1000 * 60)) % 60);
+                const secs = Math.floor((remaining / 1000) % 60);
+
+                const elD = document.getElementById('cd-days');
+                const elH = document.getElementById('cd-hours');
+                const elM = document.getElementById('cd-mins');
+                const elS = document.getElementById('cd-secs');
+
+                if (elD) elD.textContent = String(days).padStart(2, '0');
+                if (elH) elH.textContent = String(hours).padStart(2, '0');
+                if (elM) elM.textContent = String(mins).padStart(2, '0');
+                if (elS) elS.textContent = String(secs).padStart(2, '0');
+
+                const span = Math.max(1, state.targetMs - state.startWindowMs);
+                const elapsed = Math.max(0, now - state.startWindowMs);
+                const pct = Math.min(99.9, Math.max(5, (elapsed / span) * 100));
+
+                const fillEl = document.getElementById('cd-progress-fill');
+                const pctEl = document.getElementById('cd-pct');
+                if (fillEl) fillEl.style.width = `${pct.toFixed(1)}%`;
+                if (pctEl) pctEl.textContent = `${Math.floor(pct)}%`;
+            }
+
+            /* =========================================================
+               8. SHARE MODAL & URL GENERATOR
+               ========================================================= */
+            function formatLocalInput(ms) {
+                const d = new Date(ms);
+                const pad = n => String(n).padStart(2, '0');
+                return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+            }
+
+            function buildShareUrl() {
+                const inpTo = document.getElementById('inp-recipient');
+                const inpFrom = document.getElementById('inp-sender');
+                const inpTime = document.getElementById('inp-target-time');
+                const outUrl = document.getElementById('generated-share-url');
+
+                const toVal = (inpTo && inpTo.value.trim()) || 'Hasibul';
+                const fromVal = (inpFrom && inpFrom.value.trim()) || 'Suhaeb';
+                let isoVal = state.timeParam;
+
+                if (inpTime && inpTime.value) {
+                    const parsed = new Date(inpTime.value);
+                    if (!isNaN(parsed.getTime())) {
+                        state.targetMs = parsed.getTime();
+                        isoVal = parsed.toISOString();
+                        state.timeParam = isoVal;
+                    }
+                }
+
+                state.to = toVal;
+                state.from = fromVal;
+                applyPersonalization();
+
+                const q = new URLSearchParams();
+                q.set('to', toVal);
+                q.set('from', fromVal);
+                q.set('t', isoVal);
+
+                const loc = window.location;
+                const isSandboxed = loc.protocol === 'file:' || loc.protocol === 'blob:' || loc.href.startsWith('about:') || !loc.hostname;
+                const cleanBase = isSandboxed
+                    ? 'https://your-username.github.io/birthday-surprise/'
+                    : `${loc.origin}${loc.pathname}`;
+
+                const fullUrl = `${cleanBase}?${q.toString()}`;
+                if (outUrl) outUrl.textContent = fullUrl;
+                return fullUrl;
+            }
+
+            /* =========================================================
+               9. GLOBAL window.App API (FOR INLINE + EVENT LISTENERS)
+               ========================================================= */
+            window.App = {
+                tapMysteryGift: function (e) {
+                    const box = document.getElementById('mystery-gift-btn');
+                    const hintEl = document.getElementById('gift-hint-text');
+                    if (box) {
+                        box.classList.remove('gift-wobble');
+                        void box.offsetWidth;
+                        box.classList.add('gift-wobble');
+                    }
+                    state.hintIdx = (state.hintIdx + 1) % GIFT_HINTS.length;
+                    if (hintEl) hintEl.textContent = GIFT_HINTS[state.hintIdx];
+
+                    // Mini sparkle burst around tap coordinates
+                    const cx = (e && e.clientX) ? e.clientX : window.innerWidth / 2;
+                    const cy = (e && e.clientY) ? e.clientY : window.innerHeight / 2;
+                    const sparkles = ['✨', '⭐', '💛', '👑'];
+                    for (let i = 0; i < 6; i++) {
+                        const sp = document.createElement('span');
+                        sp.className = 'sparkle-burst';
+                        sp.textContent = sparkles[i % sparkles.length];
+                        const ang = (Math.PI * 2 * i) / 6;
+                        sp.style.left = `${cx}px`;
+                        sp.style.top = `${cy}px`;
+                        sp.style.setProperty('--sx', `${(Math.cos(ang) * 48).toFixed(0)}px`);
+                        sp.style.setProperty('--sy', `${(Math.sin(ang) * 48).toFixed(0)}px`);
+                        document.body.appendChild(sp);
+                        setTimeout(() => sp.remove(), 780);
+                    }
+                    playSynthNote(660, 0.12, 'sine', 0.08);
+                },
+
+                toggleMusic: function () {
+                    if (musicPlaying) stopMusic();
+                    else startMusic();
+                },
+
+                spawnBalloonBurst: function (count) {
+                    const n = count || 15;
+                    for (let i = 0; i < n; i++) {
+                        setTimeout(() => spawnBalloon(i < Math.ceil(n / 2)), i * 65);
+                    }
+                    launchFireworksSalvo(3);
+                },
+
+                showTimerView: function () {
+                    state.isCelebrationActive = false;
+                    state.isDramaticRunning = false;
+                    if (balloonSpawnTimer) clearInterval(balloonSpawnTimer);
+                    if (autoFireworkTimer) clearInterval(autoFireworkTimer);
+
+                    // Clear active balloons
+                    activeBalloons.forEach(b => b.el.remove());
+                    activeBalloons = [];
+
+                    const celebScreen = document.getElementById('celebration-screen');
+                    const lockScreen = document.getElementById('lock-screen');
+                    if (celebScreen) celebScreen.classList.add('hidden');
+                    if (lockScreen) {
+                        lockScreen.classList.remove('hidden');
+                        lockScreen.classList.add('screen-fade-in');
+                    }
+                    applyPersonalization();
+                    updateTimerTick();
+                },
+
+                toggleCandles: function () {
+                    const cakeEl = document.getElementById('cake-interactive');
+                    const btnEl = document.getElementById('btn-blow-candles');
+                    const bannerEl = document.getElementById('wish-made-banner');
+
+                    state.candlesBlown = !state.candlesBlown;
+
+                    if (state.candlesBlown) {
+                        if (cakeEl) cakeEl.classList.add('candles-out');
+                        if (btnEl) btnEl.textContent = '🔥 Relight Candles';
+                        if (bannerEl) bannerEl.classList.remove('hidden');
+
+                        playCelebratoryChime();
+                        startMusic();
+                        launchFireworksSalvo(5);
+                        window.App.spawnBalloonBurst(12);
+
+                        if (cakeEl) {
+                            const r = cakeEl.getBoundingClientRect();
+                            spawnConfetti(r.left + r.width / 2, r.top + r.height / 2, 34);
+                        }
+                    } else {
+                        if (cakeEl) cakeEl.classList.remove('candles-out');
+                        if (btnEl) btnEl.textContent = '🕯️ Blow Candles';
+                        if (bannerEl) bannerEl.classList.add('hidden');
+                    }
+                },
+
+                prevWish: function () {
+                    state.wishIdx = (state.wishIdx - 1 + WISHES.length) % WISHES.length;
+                    renderWishCard();
+                },
+
+                nextWish: function () {
+                    state.wishIdx = (state.wishIdx + 1) % WISHES.length;
+                    renderWishCard();
+                },
+
+                openShareModal: function () {
+                    const inpTo = document.getElementById('inp-recipient');
+                    const inpFrom = document.getElementById('inp-sender');
+                    const inpTime = document.getElementById('inp-target-time');
+                    if (inpTo) inpTo.value = state.to;
+                    if (inpFrom) inpFrom.value = state.from;
+                    if (inpTime) inpTime.value = formatLocalInput(state.targetMs);
+
+                    buildShareUrl();
+                    const modal = document.getElementById('share-modal');
+                    if (modal) {
+                        modal.classList.remove('hidden');
+                        modal.classList.add('flex');
+                    }
+                },
+
+                closeShareModal: function () {
+                    const modal = document.getElementById('share-modal');
+                    if (modal) {
+                        modal.classList.add('hidden');
+                        modal.classList.remove('flex');
+                    }
+                },
+
+                copyShareLink: function () {
+                    const url = buildShareUrl();
+                    const badge = document.getElementById('copy-status-badge');
+                    const btn = document.getElementById('btn-copy-link');
+                    try {
+                        const ta = document.createElement('textarea');
+                        ta.value = url;
+                        ta.style.position = 'fixed';
+                        ta.style.left = '-9999px';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        ta.setSelectionRange(0, 99999);
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+
+                        if (badge) badge.classList.remove('hidden');
+                        if (btn) btn.textContent = '✓ Copied!';
+                        setTimeout(() => {
+                            if (badge) badge.classList.add('hidden');
+                            if (btn) btn.textContent = '📋 Copy Link';
+                        }, 2200);
+                    } catch (err) {
+                        if (badge) {
+                            badge.textContent = 'Select URL above';
+                            badge.classList.remove('hidden');
+                        }
+                    }
+                },
+
+                shareOnWhatsApp: function () {
+                    const url = buildShareUrl();
+                    const text = `Hey ${state.to}! ⏳🎁 I made a special birthday surprise for you. Open this link and wait for the clock to hit 12:00 AM! 🔥👑\n\n${url}`;
+                    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+                }
+            };
+
+            /* =========================================================
+               10. IMMEDIATE INITIALIZATION & EVENT BINDINGS
+               ========================================================= */
+            let hasInitialized = false;
+
+            function initApp() {
+                if (hasInitialized) return;
+                hasInitialized = true;
+
+                // Dual-bind buttons with addEventListener alongside inline onclick
+                const bindClick = (id, fn) => {
+                    const el = document.getElementById(id);
+                    if (el) el.addEventListener('click', fn);
+                };
+
+                bindClick('btn-share-locked', () => window.App.openShareModal());
+                bindClick('btn-corner-gear', () => window.App.openShareModal());
+                bindClick('btn-music-toggle', () => window.App.toggleMusic());
+                bindClick('btn-more-balloons', () => window.App.spawnBalloonBurst(15));
+                bindClick('btn-back-timer', () => window.App.showTimerView());
+                bindClick('btn-blow-candles', () => window.App.toggleCandles());
+                bindClick('btn-wish-prev', () => window.App.prevWish());
+                bindClick('btn-wish-next', () => window.App.nextWish());
+                bindClick('btn-share-celebration', () => window.App.openShareModal());
+                bindClick('btn-close-share', () => window.App.closeShareModal());
+                bindClick('btn-copy-link', () => window.App.copyShareLink());
+                bindClick('btn-whatsapp-share', () => window.App.shareOnWhatsApp());
+
+                // Live modal input updates & backdrop close
+                ['inp-recipient', 'inp-sender', 'inp-target-time'].forEach(id => {
+                    const inp = document.getElementById(id);
+                    if (inp) {
+                        inp.addEventListener('input', buildShareUrl);
+                        inp.addEventListener('change', buildShareUrl);
+                    }
+                });
+
+                const shareModal = document.getElementById('share-modal');
+                if (shareModal) {
+                    shareModal.addEventListener('click', (e) => {
+                        if (e.target === shareModal) window.App.closeShareModal();
+                    });
+                }
+
+                // Mobile swipe gestures on wish card
+                const swipeZone = document.getElementById('wish-swipe-zone');
+                if (swipeZone) {
+                    let touchX = 0;
+                    swipeZone.addEventListener('touchstart', (e) => {
+                        if (e.changedTouches && e.changedTouches[0]) {
+                            touchX = e.changedTouches[0].clientX;
+                        }
+                    }, { passive: true });
+                    swipeZone.addEventListener('touchend', (e) => {
+                        if (e.changedTouches && e.changedTouches[0]) {
+                            const delta = e.changedTouches[0].clientX - touchX;
+                            if (Math.abs(delta) > 36) {
+                                if (delta < 0) window.App.nextWish();
+                                else window.App.prevWish();
+                            }
+                        }
+                    }, { passive: true });
+                }
+
+                // Start background canvas loops
+                resizeCanvas();
+                window.addEventListener('resize', resizeCanvas);
+                renderCanvasLoop();
+                renderBalloonsLoop();
+                applyPersonalization();
+
+                // Check if target time has already passed
+                if (Date.now() >= state.targetMs) {
+                    enterCelebrationMode(false);
+                } else {
+                    updateTimerTick();
+                    setInterval(updateTimerTick, 250);
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initApp);
+            } else {
+                initApp();
+            }
+        })();
+    </script>
+</body>
+</html>
